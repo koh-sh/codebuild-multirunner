@@ -35,7 +35,9 @@ jobs:
         with:
           # either 'goreleaser' (default) or 'goreleaser-pro'
           distribution: goreleaser
-          version: latest
+          # Same version as go-releaser-check.yml; "latest" would run whatever was
+          # published most recently with the release credentials.
+          version: v2.20.6
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
