@@ -26,7 +26,7 @@ echo "$header" > "$file_path"
 latest_input=$(docker run --rm -i amazon/aws-cli codebuild start-build --generate-cli-skeleton)
 converted=$(echo "$latest_input" | node .github/scripts/json-to-go.js)
 echo "$converted" >> "$file_path"
-gofumpt -w "$file_path"
+go tool gofumpt -w "$file_path"
 
 # Create PR if the file is updated
 if git diff --exit-code "$file_path"; then
