@@ -31,10 +31,11 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
             /repos/${{github.repository}}/git/refs \
-            -f ref="refs/tags/${{inputs.tag}}" \
+            -f ref="refs/tags/${TAG}" \
             -f sha="${{github.sha}}"
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          TAG: ${{ inputs.tag }}
 
       - name: Push git tag v0
         if: startsWith(inputs.tag, 'v0')
